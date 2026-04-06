@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juliancho & Jimena — Proyecto Libertad Familiar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tierra: #8b5e3c;
+    --tierra-claro: #c4885a;
+    --verde: #3d6b4f;
+    --verde-claro: #6aab82;
+    --rosa: #c47a7a;
+    --crema: #fdf6ee;
+    --crema-oscuro: #f0e6d6;
+    --cafe: #3b2410;
+    --gris: #8a7060;
+    --blanco: #fffdf9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--blanco);
+    color: var(--cafe);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 70% 30%, rgba(196,136,90,0.18) 0%, transparent 55%),
+      radial-gradient(ellipse at 20% 80%, rgba(61,107,79,0.15) 0%, transparent 55%),
+      linear-gradient(160deg, #fdf6ee 0%, #f5e8d8 50%, #e8f0ec 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 40px;
+    position: relative;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(139,94,60,0.04) 80px, rgba(139,94,60,0.04) 81px),
+      repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(139,94,60,0.04) 80px, rgba(139,94,60,0.04) 81px);
+  }
+
+  .hearts {
+    font-size: 22px;
+    margin-bottom: 20px;
+    letter-spacing: 8px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.1s;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--tierra);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.2s;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 9vw, 96px);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--cafe);
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.35s;
+  }
+
+  .hero-title span {
+    color: var(--tierra);
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 3vw, 26px);
+    font-style: italic;
+    color: var(--verde);
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.5s;
+  }
+
+  .hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.65s;
+  }
+
+  .chip {
+    background: rgba(139,94,60,0.08);
+    border: 1px solid rgba(139,94,60,0.2);
+    border-radius: 40px;
+    padding: 8px 18px;
+    font-size: 12px;
+    color: var(--tierra);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+  }
+
+  .chip.verde {
+    background: rgba(61,107,79,0.08);
+    border-color: rgba(61,107,79,0.2);
+    color: var(--verde);
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 72px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .sep {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(139,94,60,0.15), transparent);
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--tierra-claro);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(139,94,60,0.15);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4.5vw, 46px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 28px;
+    color: var(--cafe);
+  }
+
+  .section-title em {
+    color: var(--verde);
+    font-style: italic;
+  }
+
+  .section-title span {
+    color: var(--tierra);
+  }
+
+  .body-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--gris);
+    max-width: 640px;
+    margin-bottom: 32px;
+  }
+
+  /* PAREJA */
+  .pareja-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: rgba(139,94,60,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+
+  .pareja-card {
+    background: var(--blanco);
+    padding: 32px;
+    transition: background 0.3s;
+  }
+
+  .pareja-card:hover {
+    background: var(--crema-oscuro);
+  }
+
+  .pareja-card .icon { font-size: 28px; margin-bottom: 12px; }
+  .pareja-card .titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--cafe);
+    margin-bottom: 10px;
+  }
+  .pareja-card .desc {
+    font-size: 13px;
+    color: var(--gris);
+    line-height: 1.7;
+  }
+
+  /* NIÑOS */
+  .ninos-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .nino-card {
+    border: 1.5px solid rgba(196,122,122,0.25);
+    border-radius: 4px;
+    padding: 28px;
+    text-align: center;
+    background: rgba(196,122,122,0.03);
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .nino-card:hover {
+    border-color: var(--rosa);
+    background: rgba(196,122,122,0.07);
+  }
+
+  .nino-card .emoji { font-size: 40px; margin-bottom: 12px; }
+  .nino-card .nombre {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--cafe);
+    margin-bottom: 4px;
+  }
+  .nino-card .edad {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--rosa);
+    margin-bottom: 12px;
+  }
+  .nino-card .meta {
+    font-size: 12px;
+    color: var(--gris);
+    line-height: 1.6;
+  }
+
+  /* FAMILIA */
+  .familia-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .familia-bloque {
+    border-left: 3px solid var(--tierra-claro);
+    padding: 20px 24px;
+    background: var(--crema);
+    transition: border-color 0.3s;
+  }
+
+  .familia-bloque:hover {
+    border-color: var(--verde);
+  }
+
+  .familia-bloque .fb-titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--cafe);
+    margin-bottom: 8px;
+  }
+
+  .familia-bloque .fb-items {
+    list-style: none;
+  }
+
+  .familia-bloque .fb-items li {
+    font-size: 12px;
+    color: var(--gris);
+    padding: 3px 0 3px 14px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .familia-bloque .fb-items li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--tierra-claro);
+    font-weight: 700;
+  }
+
+  /* RENT TO RENT */
+  .rtr-hero {
+    background:
+      radial-gradient(ellipse at 80% 50%, rgba(61,107,79,0.12) 0%, transparent 60%),
+      linear-gradient(135deg, #f0ede8 0%, #e8f0ec 100%);
+    border: 1px solid rgba(61,107,79,0.15);
+    border-radius: 4px;
+    padding: 40px;
+    margin-bottom: 24px;
+  }
+
+  .rtr-hero .big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 4vw, 38px);
+    font-weight: 700;
+    color: var(--cafe);
+    margin-bottom: 12px;
+  }
+
+  .rtr-hero .big em { color: var(--verde); font-style: italic; }
+
+  .rtr-hero .sub {
+    font-size: 13px;
+    color: var(--gris);
+    line-height: 1.7;
+    max-width: 560px;
+  }
+
+  .rtr-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: rgba(61,107,79,0.08);
+    margin-bottom: 24px;
+  }
+
+  .rtr-col {
+    background: var(--blanco);
+    padding: 28px;
+  }
+
+  .rtr-col .rtr-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .rtr-col.baja .rtr-tag { color: var(--tierra); }
+  .rtr-col.alta .rtr-tag { color: var(--verde); }
+
+  .rtr-col .rtr-titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--cafe);
+    margin-bottom: 10px;
+  }
+
+  .rtr-col .rtr-precio {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  .rtr-col.baja .rtr-precio { color: var(--tierra); }
+  .rtr-col.alta .rtr-precio { color: var(--verde); }
+
+  .rtr-col ul { list-style: none; }
+  .rtr-col ul li {
+    font-size: 12px;
+    color: var(--gris);
+    padding: 4px 0 4px 14px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .rtr-col ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    font-size: 11px;
+  }
+  .rtr-col.baja ul li::before { color: var(--tierra); }
+  .rtr-col.alta ul li::before { color: var(--verde); }
+
+  .rtr-zonas {
+    background: var(--crema);
+    border: 1px solid rgba(61,107,79,0.12);
+    border-radius: 4px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+  }
+
+  .rtr-zonas .zt {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--cafe);
+    margin-bottom: 12px;
+  }
+
+  .zonas-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .zona-chip {
+    background: rgba(61,107,79,0.1);
+    border: 1px solid rgba(61,107,79,0.2);
+    padding: 6px 14px;
+    border-radius: 40px;
+    font-size: 12px;
+    color: var(--verde);
+  }
+
+  /* FINANZAS 50-50 */
+  .finanzas-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: rgba(139,94,60,0.1);
+    margin-bottom: 24px;
+  }
+
+  .fin-card {
+    background: var(--blanco);
+    padding: 28px;
+    transition: background 0.3s;
+  }
+
+  .fin-card:hover { background: var(--crema); }
+
+  .fin-card .icon { font-size: 24px; margin-bottom: 10px; }
+  .fin-card .titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--cafe);
+    margin-bottom: 8px;
+  }
+  .fin-card .desc { font-size: 12px; color: var(--gris); line-height: 1.7; }
+
+  .fin-regla {
+    background: linear-gradient(135deg, rgba(139,94,60,0.06), rgba(61,107,79,0.06));
+    border: 1px solid rgba(139,94,60,0.15);
+    border-radius: 4px;
+    padding: 24px 28px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .fin-regla .fr-icon { font-size: 28px; flex-shrink: 0; }
+  .fin-regla .fr-text { font-size: 14px; color: var(--gris); line-height: 1.7; }
+  .fin-regla .fr-text strong { color: var(--cafe); }
+
+  /* VISION COMPARTIDA */
+  .vision-items {
+    display: grid;
+    gap: 12px;
+  }
+
+  .vision-item {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 16px;
+    align-items: start;
+    padding: 20px;
+    background: var(--crema);
+    border-radius: 2px;
+    transition: background 0.3s;
+  }
+
+  .vision-item:hover { background: var(--crema-oscuro); }
+
+  .vision-item .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: rgba(139,94,60,0.2);
+    line-height: 1;
+    text-align: center;
+  }
+
+  .vision-item .vt {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--cafe);
+    margin-bottom: 6px;
+  }
+
+  .vision-item .vd {
+    font-size: 13px;
+    color: var(--gris);
+    line-height: 1.6;
+  }
+
+  /* CIERRE */
+  .cierre {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(196,136,90,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 100%, rgba(61,107,79,0.1) 0%, transparent 60%),
+      var(--crema);
+    padding: 100px 40px;
+    text-align: center;
+    position: relative;
+  }
+
+  .cierre::before {
+    content: '♡';
+    display: block;
+    font-size: 32px;
+    color: rgba(196,122,122,0.4);
+    margin-bottom: 32px;
+  }
+
+  .cierre-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 3.5vw, 34px);
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--cafe);
+    max-width: 700px;
+    margin: 0 auto 32px;
+  }
+
+  .cierre-quote span { color: var(--tierra); }
+
+  .cierre-firma {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 620px) {
+    section { padding: 52px 20px; }
+    .hero { padding: 70px 20px; }
+    .pareja-grid, .ninos-row, .rtr-cols, .finanzas-grid, .familia-grid { grid-template-columns: 1fr; }
+    .vision-item { grid-template-columns: 36px 1fr; }
+    .rtr-hero { padding: 28px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hearts">🌿 ♡ 🌿</div>
+  <div class="hero-eyebrow">Plan de vida compartido · 2025 — 2029</div>
+  <h1 class="hero-title">Juliancho<br>&amp; <span>Jimena</span></h1>
+  <p class="hero-subtitle">Proyecto Libertad Familiar</p>
+  <div class="hero-chips">
+    <span class="chip">Pareja con propósito</span>
+    <span class="chip verde">Samuel · 5 años</span>
+    <span class="chip verde">Luciana · 7 años</span>
+    <span class="chip">Gastos 50 / 50</span>
+    <span class="chip verde">Rent to Rent · La Mesa</span>
+    <span class="chip">Jubilación 2029</span>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- NOSOTROS COMO PAREJA -->
+<section class="reveal">
+  <div class="section-label">01 — La base de todo</div>
+  <h2 class="section-title">Nosotros como <em>pareja</em></h2>
+  <p class="body-text">La magia de la relación no se da sola — se diseña. Convivir, compartir gastos y construir juntos un futuro exige también proteger el espacio de pareja: momentos solo para los dos, presentes en el presente, con los ojos en el mismo horizonte.</p>
+
+  <div class="pareja-grid">
+    <div class="pareja-card">
+      <div class="icon">🕯️</div>
+      <div class="titulo">Espacios de pareja sagrados</div>
+      <div class="desc">Una noche a la semana solo para los dos, sin niños, sin pantallas, sin trabajo. Una salida mensual a solas: cena, naturaleza o plan diferente. Un viaje de pareja al año — aunque sea corto — para renovar la conexión.</div>
+    </div>
+    <div class="pareja-card">
+      <div class="icon">🗺️</div>
+      <div class="titulo">Construyendo en la misma dirección</div>
+      <div class="desc">Reunión mensual de pareja para revisar finanzas, metas y bienestar. Alineación en valores de crianza de Samuel y Luciana. Decisiones grandes se toman juntos y en calma, nunca en el calor del momento.</div>
+    </div>
+    <div class="pareja-card">
+      <div class="icon">💬</div>
+      <div class="titulo">Comunicación con intención</div>
+      <div class="desc">Hablar de lo que construimos tanto como de lo que sentimos. Celebrar los avances, no solo resolver los problemas. El proyecto no puede consumir a la pareja — la pareja es el proyecto más importante.</div>
+    </div>
+    <div class="pareja-card">
+      <div class="icon">🌱</div>
+      <div class="titulo">Crecimiento individual y conjunto</div>
+      <div class="desc">Cada uno tiene espacio para sus proyectos propios. Jimena con Raiz Studio y Puerta Turística. Juliancho con el ecosistema POLOGAMES. Pero ambos se apoyan mutuamente y celebran los logros del otro.</div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- LOS NIÑOS -->
+<section class="reveal">
+  <div class="section-label">02 — El corazón de la familia</div>
+  <h2 class="section-title">Samuel y <span>Luciana</span> —<br>el <em>futuro</em> que construimos</h2>
+  <p class="body-text">Los dos niños no son solo parte del plan — son la razón más profunda del plan. Todo el esfuerzo de hoy es para que mañana tengan padres presentes, tranquilos y libres.</p>
+
+  <div class="ninos-row">
+    <div class="nino-card">
+      <div class="emoji">🦁</div>
+      <div class="nombre">Samuel</div>
+      <div class="edad">5 años · Hijo de Jimena</div>
+      <div class="meta">Que crezca viendo a su mamá construir un proyecto con propósito. Que Juliancho sea una figura positiva, presente y constante en su vida. Estabilidad emocional como base de su desarrollo.</div>
+    </div>
+    <div class="nino-card">
+      <div class="emoji">🌸</div>
+      <div class="nombre">Luciana</div>
+      <div class="edad">7 años · Hija de Juliancho</div>
+      <div class="meta">Que crezca con un papá libre y presente — no uno que trabaja sin parar. Que Jimena sea una figura amorosa en su vida. Que tenga modelos de adultos que se quieren y se respetan.</div>
+    </div>
+  </div>
+
+  <div style="background: rgba(196,122,122,0.07); border: 1px solid rgba(196,122,122,0.2); border-radius:4px; padding: 24px 28px;">
+    <p style="font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:700; color:var(--cafe); margin-bottom:10px;">Crianza compartida con amor y estructura</p>
+    <ul style="list-style:none; display:grid; gap:6px;">
+      <li style="font-size:13px; color:var(--gris); padding-left:16px; position:relative; line-height:1.6;"><span style="position:absolute;left:0;color:var(--rosa);">♡</span>Planes familiares mensuales que incluyan a los dos niños juntos</li>
+      <li style="font-size:13px; color:var(--gris); padding-left:16px; position:relative; line-height:1.6;"><span style="position:absolute;left:0;color:var(--rosa);">♡</span>Tradiciones nuevas que sean de "nuestra familia" — no de antes</li>
+      <li style="font-size:13px; color:var(--gris); padding-left:16px; position:relative; line-height:1.6;"><span style="position:absolute;left:0;color:var(--rosa);">♡</span>Que Samuel y Luciana se sientan hermanos, no visitantes</li>
+      <li style="font-size:13px; color:var(--gris); padding-left:16px; position:relative; line-height:1.6;"><span style="position:absolute;left:0;color:var(--rosa);">♡</span>Educación financiera simple desde ya — que aprendan que el dinero se administra, no se gasta</li>
+    </ul>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- FAMILIA EXTENDIDA -->
+<section class="reveal">
+  <div class="section-label">03 — Raíces que nutren</div>
+  <h2 class="section-title">Familia, padres <em>y hermanos</em></h2>
+  <p class="body-text">Construir una vida nueva no significa alejarse de los orígenes. Las familias de ambos son parte del ecosistema emocional — nutrirlas es parte del plan.</p>
+
+  <div class="familia-grid">
+    <div class="familia-bloque">
+      <div class="fb-titulo">👨‍👩‍👧 Familia de Juliancho</div>
+      <ul class="fb-items">
+        <li>Andrés: co-constructor del ecosistema POLOGAMES, hermano y socio</li>
+        <li>Espacio mensual con su hermano para revisar el proyecto en persona</li>
+        <li>Padres incluidos en celebraciones y momentos significativos</li>
+        <li>Luciana: tiempo de papá e hija protegido, sin negociación</li>
+      </ul>
+    </div>
+    <div class="familia-bloque">
+      <div class="fb-titulo">👨‍👩‍👦 Familia de Jimena</div>
+      <ul class="fb-items">
+        <li>Raiz Studio y Puerta Turística como proyectos propios con identidad</li>
+        <li>Samuel acompañado en su proceso de adaptación a la familia nueva</li>
+        <li>Padres y hermanos de Jimena invitados a conocer el proyecto</li>
+        <li>Su red de apoyo emocional: parte del ecosistema, no competencia</li>
+      </ul>
+    </div>
+    <div class="familia-bloque">
+      <div class="fb-titulo">🌿 Espacios compartidos de familia</div>
+      <ul class="fb-items">
+        <li>Almuerzo familiar ampliado: una vez al mes con las familias de ambos</li>
+        <li>Vacaciones en La Mesa: Vado Ancho como punto de reunión familiar</li>
+        <li>Tradición de año nuevo o navidad compartida entre los dos clanes</li>
+        <li>Los abuelos como figuras activas en la vida de Samuel y Luciana</li>
+      </ul>
+    </div>
+    <div class="familia-bloque">
+      <div class="fb-titulo">🤝 Hermanos como aliados</div>
+      <ul class="fb-items">
+        <li>Andrés: validar y co-construir el plan (este informe es para él)</li>
+        <li>Hermanos de Jimena: incluirlos en actividades del proyecto cuando haya fit</li>
+        <li>No mezclar dinero con emociones familiares — claridad desde el principio</li>
+        <li>Celebrar los logros del proyecto con ambas familias</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- RENT TO RENT -->
+<section class="reveal">
+  <div class="section-label">04 — Nueva empresa del ecosistema</div>
+  <h2 class="section-title">Rent to <em>Rent</em> — La Mesa<br>y sus alrededores</h2>
+
+  <div class="rtr-hero">
+    <div class="big">Alquilar barato.<br>Arrendar <em>caro en temporada.</em></div>
+    <p class="sub">El modelo: tomar propiedades en arriendo a precio de temporada baja (contratos de 6–12 meses), amueblarlas y administrarlas, y arrendarlas a precio de temporada alta durante las vacaciones colombianas. La diferencia es la utilidad.</p>
+  </div>
+
+  <div class="rtr-cols">
+    <div class="rtr-col baja">
+      <div class="rtr-tag">Temporada baja · Ingreso</div>
+      <div class="rtr-titulo">Se arrienda el inmueble</div>
+      <div class="rtr-precio">$800K – $1.5M / mes</div>
+      <ul>
+        <li>Contrato directo con el propietario</li>
+        <li>Precio de temporada baja (enero–marzo, mayo–junio, sept–oct)</li>
+        <li>Contrato de 6 a 12 meses con cláusula de subarriendo</li>
+        <li>Se amuebla y prepara el espacio para turistas</li>
+      </ul>
+    </div>
+    <div class="rtr-col alta">
+      <div class="rtr-tag">Temporada alta · Ingreso</div>
+      <div class="rtr-titulo">Se arrienda al turista</div>
+      <div class="rtr-precio">$250K – $600K / noche</div>
+      <ul>
+        <li>Semana Santa, junio–julio, octubre, diciembre</li>
+        <li>Booking, Airbnb, Despegar + canal propio</li>
+        <li>3–7 noches promedio por reserva</li>
+        <li>1 propiedad bien manejada = $3–5M de utilidad mensual promedio</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rtr-zonas">
+    <div class="zt">📍 Zonas objetivo — La Mesa y alrededores</div>
+    <div class="zonas-chips">
+      <span class="zona-chip">La Mesa</span>
+      <span class="zona-chip">Tena</span>
+      <span class="zona-chip">El Colegio</span>
+      <span class="zona-chip">Anapoima</span>
+      <span class="zona-chip">Apulo</span>
+      <span class="zona-chip">Viotá</span>
+      <span class="zona-chip">San Antonio del Tequendama</span>
+      <span class="zona-chip">Mesitas del Colegio</span>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:2px; background:rgba(61,107,79,0.08); margin-bottom:8px;">
+    <div style="background:var(--blanco); padding:20px; text-align:center;">
+      <div style="font-family:'Cormorant Garamond',serif; font-size:32px; font-weight:700; color:var(--verde);">3–5</div>
+      <div style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:2px; color:var(--gris); text-transform:uppercase;">Propiedades meta año 1</div>
+    </div>
+    <div style="background:var(--blanco); padding:20px; text-align:center;">
+      <div style="font-family:'Cormorant Garamond',serif; font-size:32px; font-weight:700; color:var(--verde);">$3M+</div>
+      <div style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:2px; color:var(--gris); text-transform:uppercase;">Utilidad mensual estimada</div>
+    </div>
+    <div style="background:var(--blanco); padding:20px; text-align:center;">
+      <div style="font-family:'Cormorant Garamond',serif; font-size:32px; font-weight:700; color:var(--verde);">0</div>
+      <div style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:2px; color:var(--gris); text-transform:uppercase;">Inversión en compra de inmueble</div>
+    </div>
+  </div>
+  <p style="font-size:12px; color:var(--gris); line-height:1.6; padding:0 4px;">Jimena lidera la operación. Se conecta naturalmente con Pasanoche, la Revista y Puerta Turística — generando sinergia de contenido, reservas y visibilidad.</p>
+</section>
+
+<div class="sep"></div>
+
+<!-- FINANZAS 50-50 -->
+<section class="reveal">
+  <div class="section-label">05 — Convivencia y dinero</div>
+  <h2 class="section-title">Gastos <span>50–50</span><br>Ahorro y <em>crecimiento juntos</em></h2>
+  <p class="body-text">Convivir con claridad financiera evita el mayor destructor de parejas: el dinero sin acuerdo. El modelo 50–50 no es frialdad — es respeto y equidad que le da vida larga a la relación.</p>
+
+  <div class="finanzas-grid">
+    <div class="fin-card">
+      <div class="icon">🏠</div>
+      <div class="titulo">Gastos del hogar compartidos</div>
+      <div class="desc">Arriendo, servicios, mercado, gastos del hogar y actividades familiares: 50% cada uno. Cuenta compartida solo para estos gastos. Cada uno aporta al inicio del mes, sin recordatorios.</div>
+    </div>
+    <div class="fin-card">
+      <div class="icon">💰</div>
+      <div class="titulo">Ahorro conjunto mensual</div>
+      <div class="desc">Un porcentaje fijo de los ingresos combinados va a fondo de ahorro compartido. Objetivo: capital para primera inversión de Rent to Rent, luego para activos conjuntos.</div>
+    </div>
+    <div class="fin-card">
+      <div class="icon">📊</div>
+      <div class="titulo">Proyectos individuales: autonomía total</div>
+      <div class="desc">POLOGAMES es de Juliancho. Raiz Studio y Puerta Turística son de Jimena. Cada uno administra sus ingresos y proyectos propios sin rendir cuentas al otro — solo transparencia y apoyo.</div>
+    </div>
+    <div class="fin-card">
+      <div class="icon">🤝</div>
+      <div class="titulo">Rent to Rent: empresa conjunta</div>
+      <div class="desc">Este es el primer proyecto 100% en pareja. Utilidades se dividen según el aporte de cada uno. Jimena opera, Juliancho apoya con redes del ecosistema. Decisiones tomadas juntos.</div>
+    </div>
+  </div>
+
+  <div class="fin-regla" style="margin-top:16px;">
+    <div class="fr-icon">📋</div>
+    <div class="fr-text"><strong>La regla de oro del 50–50:</strong> Lo que entra se divide así — 50% gastos de vida, 20% ahorro compartido, 30% libre para cada uno (inversión, gustos, hijos). Ninguno le pide permiso al otro para gastar su 30%, pero ninguno toca el ahorro sin acuerdo de los dos.</div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- VISIÓN COMPARTIDA -->
+<section class="reveal">
+  <div class="section-label">06 — El horizonte que compartimos</div>
+  <h2 class="section-title">Lo que <em>construimos</em> juntos</h2>
+
+  <div class="vision-items">
+    <div class="vision-item">
+      <div class="num">1</div>
+      <div>
+        <div class="vt">Una familia nueva con identidad propia</div>
+        <div class="vd">No es "tu familia" y "mi familia". Es nuestra familia — con Samuel, Luciana, y todos los que los rodean. Construimos rituales, tradiciones y espacios que nos pertenecen a los cuatro.</div>
+      </div>
+    </div>
+    <div class="vision-item">
+      <div class="num">2</div>
+      <div>
+        <div class="vt">Tiempo libre de verdad antes de los 50</div>
+        <div class="vd">Juliancho jubilado en 2029. Jimena con proyectos que operan solos. Ambos con tiempo para los niños, para viajes, para estar — no para sobrevivir. Eso es el objetivo final.</div>
+      </div>
+    </div>
+    <div class="vision-item">
+      <div class="num">3</div>
+      <div>
+        <div class="vt">Rent to Rent como primer activo de pareja</div>
+        <div class="vd">La primera empresa construida juntos. No separada — conjunta. El éxito de este negocio es de los dos, y el aprendizaje también. Es el entrenamiento para lo que viene.</div>
+      </div>
+    </div>
+    <div class="vision-item">
+      <div class="num">4</div>
+      <div>
+        <div class="vt">Vado Ancho: el activo familiar de largo plazo</div>
+        <div class="vd">Al año 15, el hotel es propiedad de Juliancho y Andrés. Para entonces, puede ser también el espacio donde la familia entera se reúne, descansa y celebra. Un legado físico en La Mesa.</div>
+      </div>
+    </div>
+    <div class="vision-item">
+      <div class="num">5</div>
+      <div>
+        <div class="vt">Samuel y Luciana con padres presentes</div>
+        <div class="vd">El éxito no vale nada si se logra a costa de perderse la infancia de los hijos. En 2029, Juliancho lleva a Luciana al colegio. Jimena está para Samuel. Eso es la victoria real.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- CIERRE -->
+<div class="cierre reveal">
+  <p class="cierre-quote">
+    "Dos personas que eligieron construir juntos — no solo vivir juntos — y demostraron que <span>el amor más poderoso</span> es el que también tiene un plan."
+  </p>
+  <p class="cierre-firma">Juliancho & Jimena · Proyecto Libertad Familiar · 2025–2029</p>
+</div>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
